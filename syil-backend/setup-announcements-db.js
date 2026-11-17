@@ -46,7 +46,7 @@ async function setupAnnouncementsTables() {
         id BIGSERIAL PRIMARY KEY,
         announcement_id BIGINT NOT NULL
           REFERENCES announcements(id) ON DELETE CASCADE,
-        media_url TEXT NOT NULL,
+        media_url TEXT NOT NULL,  
         media_type VARCHAR(20) NOT NULL
           CHECK (media_type IN ('image', 'video')),
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()

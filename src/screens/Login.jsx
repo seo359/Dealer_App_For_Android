@@ -346,10 +346,7 @@ const Login = () => {
         console.log('FCM error message:', fcmError?.message );
         console.log('FCM error stack:',fcmError?.stack );
         console.log('==========================================');
-        /*
-         * FCM fail hone par login block nahi karna.
-         * User phir bhi app use kar sakta hai.
-         */
+       
       }
 
 
