@@ -54,29 +54,26 @@ const More = ({ navigation }) => {
     useFocusEffect(
         useCallback(() => {
             const loadUserName = async () => {
-            const userFirstName = await AsyncStorage.getItem('userFirstName');
-            const userLastName = await AsyncStorage.getItem('userLastName');
-            const savedEmail = await AsyncStorage.getItem('userEmail');
+                const userFirstName = await AsyncStorage.getItem('userFirstName');
+                const userLastName = await AsyncStorage.getItem('userLastName');
+                const savedEmail = await AsyncStorage.getItem('userEmail');
 
-            console.log('FOCUS firstName:', userFirstName);
-            console.log('FOCUS lastName:', userLastName);
-            console.log('FOCUS savedEmail:', savedEmail);
+                console.log('FOCUS firstName:', userFirstName);
+                console.log('FOCUS lastName:', userLastName);
+                console.log('FOCUS savedEmail:', savedEmail);
 
-            setFirstName(userFirstName || '');
-            setLastName(userLastName || '');
-            setEmail(savedEmail || '');
+                setFirstName(userFirstName || '');
+                setLastName(userLastName || '');
+                setEmail(savedEmail || '');
 
-            const AppSupportTeamMember = await AsyncStorage.getItem('app_support_team_member');
-    console.log('AppSupportTeamMember:', AppSupportTeamMember);
-    
-
-    if(AppSupportTeamMember === 'Yes'){
-      setAppSupportTeamMember(true);
-      console.log('AppSupportTeamMember---yes:', AppSupportTeamMember);
-    }
-
+                const AppSupportTeamMember = await AsyncStorage.getItem('app_support_team_member');
+                console.log('AppSupportTeamMember:', AppSupportTeamMember);
+        
+                if(AppSupportTeamMember === 'Yes'){
+                    setAppSupportTeamMember(true);
+                    console.log('AppSupportTeamMember---yes:', AppSupportTeamMember);
+                }
             };
-
             loadUserName();
         }, [])
     );  

@@ -40,7 +40,7 @@ const Feedback = () => {
       if (savedEmail) setEmail(savedEmail);
 
       const AppSupportTeamMember = await AsyncStorage.getItem('app_support_team_member');
-    console.log('AppSupportTeamMember:', AppSupportTeamMember);
+      console.log('AppSupportTeamMember:', AppSupportTeamMember);
     
 
     if(AppSupportTeamMember === 'Yes'){
@@ -79,16 +79,16 @@ const Feedback = () => {
       if (response.ok) {
         console.log('if----ok');
         Alert.alert(
-                  'Success',
-                  'Your feedback has been submitted successfully!',
-                  [
-                    {
-                      text: 'OK',
-                      onPress: () => navigation.goBack(),
-                    },
-                  ],
-                  { cancelable: false }
-                );
+          'Success',
+          'Your feedback has been submitted successfully!',
+          [
+            {
+              text: 'OK',
+              onPress: () => navigation.goBack(),
+            },
+          ],
+          { cancelable: false }
+        );
 
         // Reset form fields
         setSubject('');

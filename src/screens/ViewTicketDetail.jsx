@@ -709,7 +709,7 @@ const ViewTicketDetail = ({ navigation }) => {
 
           attachmentIds = [];
 
-          onRefresh();
+          onRefresh();  
         } else {
           Alert.alert(
             'Error',

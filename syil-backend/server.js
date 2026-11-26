@@ -4897,31 +4897,117 @@ app.post('/send-hubspot-message', async (req, res) => {
 
 
 
-app.get('/customer-news', async (req, res) => {  
+// app.get('/customer-news', async (req, res) => {  
+//   try {
+//     const response = await fetch(
+//       'https://api.hubapi.com/cms/v3/blogs/posts?contentGroupId__eq=218892120384',
+//       {
+//         method: 'GET',
+//         headers: { 
+//           Authorization: `Bearer ${HUBSPOT_API_KEY}`,
+//           'Content-Type': 'application/json',
+//         },
+//       }
+//     );
+
+//     const data = await response.json();
+
+//     res.json(data);
+//   } catch (error) {
+//     console.log('Customer News Error:', error);
+//     res.status(500).json({
+//       success: false,
+//       message: 'Something went wrong',
+//     });
+//   }
+// });
+
+
+
+app.get('/customer-news', async (req, res) => {
   try {
-    const response = await fetch(
-      'https://api.hubapi.com/cms/v3/blogs/posts?contentGroupId__eq=218892120384',
-      {
+    const allResults = [];
+    let after = null;
+    let hasMore = true;
+
+
+    while (hasMore) {
+      let apiUrl =
+        'https://api.hubapi.com/cms/v3/blogs/posts?contentGroupId__eq=218892120384';
+
+
+      // Add pagination cursor for next page
+      if (after) {
+        apiUrl += `&after=${encodeURIComponent(after)}`;
+      }
+
+
+      const response = await fetch(apiUrl, {
         method: 'GET',
-        headers: { 
+        headers: {
           Authorization: `Bearer ${HUBSPOT_API_KEY}`,
           'Content-Type': 'application/json',
         },
+      });
+
+
+      if (!response.ok) {
+        const errorData = await response.text();
+
+
+        console.log('HubSpot API Error:', errorData);
+
+
+        return res.status(response.status).json({
+          success: false,
+          message: 'Failed to fetch customer news from HubSpot',
+        });
       }
+
+
+      const data = await response.json();
+
+
+      // Collect all posts from current page
+      allResults.push(...(data.results || []));
+
+
+      // Check if next page exists
+      if (data.paging?.next?.after) {
+        after = data.paging.next.after;
+      } else {
+        hasMore = false;
+      }
+    }
+
+
+    // Sort all posts by publish date (latest first)
+    allResults.sort(
+      (a, b) =>
+        new Date(b.publishDate) - new Date(a.publishDate)
     );
 
-    const data = await response.json();
 
-    res.json(data);
+    console.log('Total Customer News Fetched:', allResults.length);
+
+
+    // Send all posts to React Native app
+    res.json({
+      total: allResults.length,
+      results: allResults,
+    });
+
+
   } catch (error) {
     console.log('Customer News Error:', error);
+
+
     res.status(500).json({
       success: false,
       message: 'Something went wrong',
     });
   }
 });
-
 
 
 app.listen(PORT,'0.0.0.0', () => console.log(`Server running on http://localhost:${PORT}`));
