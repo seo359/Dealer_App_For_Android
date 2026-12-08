@@ -17,11 +17,11 @@ import {launchImageLibrary} from 'react-native-image-picker';
 const ADMIN_EMAIL = 'fabuikema@gmail.com';
 const API_BASE_URL = 'https://syilapp-w8ye.onrender.com';
 const MAX_FILES = 5;
-
-const Announcements = ({navigation}) => {
+ 
+const Announcements = ({navigation}) => { 
   const [userEmail, setUserEmail] = useState('');
   const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const [lastName, setLastName] = useState(''); 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [selectedMedia, setSelectedMedia] = useState([]);
