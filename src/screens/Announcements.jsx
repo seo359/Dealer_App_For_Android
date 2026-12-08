@@ -23,7 +23,7 @@ const Announcements = ({navigation}) => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState(''); 
   const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
+  const [description, setDescription] = useState(''); 
   const [selectedMedia, setSelectedMedia] = useState([]);
   const [publishing, setPublishing] = useState(false);
 
